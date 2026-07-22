@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSwap Nexus | Sistema Financiero Avanzado</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  /* === PALETA TECNOLÓGICA (CYBER/HIGH-TECH) === */
+  :root {
+    --bg-deep: #050914;
+    --panel-bg: rgba(10, 15, 30, 0.85);
+    --neon-cyan: #00F0FF;
+    --neon-purple: #B026FF;
+    --neon-green: #00FF66;
+    --neon-red: #FF0055;
+    --text-main: #E0F2FE;
+    --text-muted: #7DD3FC;
+    --grid-color: rgba(0, 240, 255, 0.05);
+    --border-glow: 0 0 15px rgba(0, 240, 255, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Consolas', 'Segoe UI', system-ui, sans-serif; }
+
+  body {
+    background-color: var(--bg-deep);
+    background-image: 
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === BARRA DE NAVEGACIÓN === */
+  .topbar {
+    background: linear-gradient(90deg, rgba(5,9,20,1) 0%, rgba(17,24,39,0.9) 100%);
+    border-bottom: 2px solid var(--neon-cyan);
+    padding: 15px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    position: sticky; top: 0; z-index: 1000;
+  }
+
+  .logo {
+    font-size: 1.8rem; font-weight: 900; letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text; color: transparent;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+
+  .user-badge {
+    display: flex; align-items: center; gap: 15px;
+    background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon-cyan);
+    padding: 5px 15px; border-radius: 4px;
+  }
+
+  .btn-logout {
+    background: transparent; color: var(--neon-red); border: 1px solid var(--neon-red);
+    padding: 5px 10px; cursor: pointer; text-transform: uppercase; font-weight: bold;
+    transition: all 0.3s;
+  }
+  .btn-logout:hover { background: var(--neon-red); color: white; box-shadow: 0 0 15px var(--neon-red); }
+
+  /* === ACCESO (LOGIN) === */
+  .auth-gateway {
+    position: fixed; inset: 0; background: rgba(5,9,20,0.95);
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+    backdrop-filter: blur(10px);
+  }
+
+  .auth-panel {
+    background: var(--panel-bg); border: 2px solid var(--neon-purple);
+    box-shadow: 0 0 30px rgba(176, 38, 255, 0.4);
+    padding: 40px; width: 450px; position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+
+  .auth-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  }
+
+  .auth-panel h2 { text-align: center; color: var(--neon-cyan); margin-bottom: 25px; text-transform: uppercase; }
+
+  /* === INPUTS Y BOTONES === */
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .tech-input {
+    width: 100%; padding: 12px; background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #334155; color: var(--neon-cyan); font-size: 1rem;
+    transition: all 0.3s; font-family: 'Consolas', monospace;
+  }
+  .tech-input:focus { outline: none; border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.3); }
+
+  .btn-tech {
+    width: 100%; padding: 15px; background: rgba(0, 240, 255, 0.1);
+    border: 1px solid var(--neon-cyan); color: var(--neon-cyan);
+    font-size: 1.1rem; font-weight: bold; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; letter-spacing: 2px;
+  }
+  .btn-tech:hover { background: var(--neon-cyan); color: #000; box-shadow: var(--border-glow); }
+
+  .btn-tech-alt { border-color: var(--neon-purple); color: var(--neon-purple); background: rgba(176, 38, 255, 0.1); }
+  .btn-tech-alt:hover { background: var(--neon-purple); color: #fff; box-shadow: 0 0 15px rgba(176, 38, 255, 0.5); }
+
+  /* === DASHBOARD PRINCIPAL === */
+  .dashboard-layout {
+    display: grid; grid-template-columns: 350px 1fr; gap: 25px;
+    padding: 30px 40px; max-width: 1600px; margin: 0 auto;
+  }
+
+  .panel {
+    background: var(--panel-bg); border: 1px solid #1E293B;
+    padding: 25px; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .panel::after {
+    content: ''; position: absolute; bottom: 0; right: 0; width: 15px; height: 15px;
+    border-bottom: 2px solid var(--neon-cyan); border-right: 2px solid var(--neon-cyan);
+  }
+
+  .panel-title {
+    font-size: 1.2rem; color: var(--neon-cyan); text-transform: uppercase;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2); padding-bottom: 10px; margin-bottom: 20px;
+    display: flex; justify-content: space-between;
+  }
+
+  /* === TARJETA VIRTUAL TECNOLÓGICA === */
+  .virtual-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border: 1px solid var(--neon-purple); border-radius: 12px;
+    padding: 25px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 25px rgba(176, 38, 255, 0.2); margin-bottom: 25px;
+  }
+  .virtual-card::before {
+    content: ''; position: absolute; width: 150%; height: 50%;
+    background: rgba(255,255,255,0.03); transform: rotate(-45deg); top: -20px; left: -20px;
+  }
+  .vc-chip {
+    width: 45px; height: 35px; background: linear-gradient(135deg, #eab308, #ca8a04);
+    border-radius: 5px; margin-bottom: 20px; position: relative;
+  }
+  .vc-chip::after { content: ''; position: absolute; inset: 5px; border: 1px solid rgba(0,0,0,0.2); }
+  
+  .vc-number { font-size: 1.4rem; letter-spacing: 3px; font-family: 'Consolas', monospace; color: white; margin-bottom: 15px; }
+  .vc-details { display: flex; justify-content: space-between; align-items: flex-end; }
+  .vc-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+  .vc-balance-text { font-size: 1.8rem; font-weight: bold; color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.5); }
+
+  /* === LISTAS Y DATOS === */
+  .data-list { max-height: 300px; overflow-y: auto; padding-right: 10px; }
+  .data-list::-webkit-scrollbar { width: 4px; }
+  .data-list::-webkit-scrollbar-thumb { background: var(--neon-cyan); }
+
+  .tx-item {
+    background: rgba(0,0,0,0.4); border-left: 3px solid #334155;
+    padding: 12px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .tx-item.income { border-left-color: var(--neon-green); }
+  .tx-item.expense { border-left-color: var(--neon-red); }
+  
+  .tx-info h4 { font-size: 0.95rem; margin-bottom: 4px; }
+  .tx-info p { font-size: 0.8rem; color: var(--text-muted); }
+  .tx-amount.income { color: var(--neon-green); }
+  .tx-amount.expense { color: var(--neon-red); }
+
+  /* === CHART CONTAINER === */
+  .chart-wrapper { width: 100%; height: 350px; margin-top: 20px; }
+  
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+  .stat-box { background: rgba(0,0,0,0.5); padding: 15px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+  .stat-box h3 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+  .stat-box p.green { color: var(--neon-green); font-size: 1.5rem; font-weight: bold; }
+  .stat-box p.red { color: var(--neon-red); font-size: 1.5rem; font-weight: bold; }
+
+  /* Notificaciones */
+  #sys-messages { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+  .sys-msg { background: var(--panel-bg); border: 1px solid var(--neon-cyan); padding: 15px 25px; color: white; box-shadow: var(--border-glow); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+
+</style>
+</head>
+<body>
+
+<!-- BARRA SUPERIOR -->
+<nav class="topbar">
+  <div class="logo"><i class="fas fa-network-wired"></i> EcoSwap NEXUS</div>
+  <div class="user-badge" id="userArea" style="display: none;">
+    <span id="userNameDisplay"><i class="fas fa-user-astronaut"></i> ADMIN</span>
+    <button class="btn-logout" onclick="cerrarSesion()"><i class="fas fa-power-off"></i></button>
+  </div>
+</nav>
+
+<!-- PORTAL DE ACCESO -->
+<div class="auth-gateway" id="authPortal">
+  <div class="auth-panel">
+    <h2 id="authTitle">Terminal de Acceso</h2>
+    
+    <div class="form-group">
+      <label>Identificador (Usuario)</label>
+      <input type="text" id="regUser" class="tech-input" placeholder="Ej: Neo99">
+    </div>
+    <div class="form-group">
+      <label>Clave de Encriptación</label>
+      <input type="password" id="regPass" class="tech-input" placeholder="••••••••">
+    </div>
+    
+    <div id="extraRegFields">
+      <div class="form-group">
+        <label>Tarjeta Referencial (Opcional)</label>
+        <input type="text" id="regCard" class="tech-input" placeholder="4532 1122 3344 5566" maxlength="19" oninput="formatCard(this)">
+      </div>
+      <div class="form-group">
+        <label>Fondos Iniciales (S/)</label>
+        <input type="number" id="regSaldo" class="tech-input" placeholder="0.00" value="0">
+      </div>
+    </div>
+
+    <button class="btn-tech" id="btnAccionAuth" onclick="procesarAuth()" style="margin-bottom: 15px;">Autorizar Registro</button>
+    <button class="btn-tech btn-tech-alt" onclick="toggleModoAuth()" id="btnSwitchAuth">Cambiar a Iniciar Sesión</button>
+  </div>
+</div>
+
+<!-- PANEL DE CONTROL PRINCIPAL -->
+<div class="dashboard-layout" id="mainDashboard" style="display: none;">
+  
+  <!-- COLUMNA IZQUIERDA: FINANZAS Y TARJETA -->
+  <div class="column">
+    
+    <!-- TARJETA VIRTUAL -->
+    <div class="virtual-card">
+      <div class="vc-chip"></div>
+      <div class="vc-number" id="uiCardNumber">**** **** **** ****</div>
+      <div class="vc-details">
+        <div>
+          <div class="vc-label">Titular de Cuenta</div>
+          <div style="text-transform: uppercase; letter-spacing: 1px;" id="uiCardName">USUARIO</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="vc-label">Saldo Principal</div>
+          <div class="vc-balance-text" id="uiCardBalance">S/ 0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TERMINAL DE TRANSACCIONES -->
+    <div class="panel">
+      <div class="panel-title"><i class="fas fa-terminal"></i> Nueva Transacción</div>
+      <div class="form-group">
+        <label>Concepto Operativo</label>
+        <input type="text" id="txDesc" class="tech-input" placeholder="Ej: Pago cliente, Servidores...">
+      </div>
+      <div class="form-group">
+        <label>Monto a transferir (S/)</label>
+        <input type="number" id="txAmount" class="tech-input" placeholder="0.00">
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-tech" style="color: var(--neon-green); border-color: var(--neon-green);" onclick="registrarTx('income')">+ RECIBIR</button>
+        <button class="btn-tech" style="color: var(--neon-red); border-color: var(--neon-red);" onclick="registrarTx('expense')">- GASTAR</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COLUMNA DERECHA: ANALÍTICA Y MERCADO -->
+  <div class="column" style="display: flex; flex-direction: column; gap: 25px;">
+    
+    <!-- GRÁFICO DINÁMICO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span><i class="fas fa-chart-area"></i> Trayectoria de Saldo en Tiempo Real</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <h3>Total Ingresos</h3>
+          <p class="green" id="statIn">S/ 0.00</p>
+        </div>
+        <div class="stat-box">
+          <h3>Total Gastos</h3>
+          <p class="red" id="statOut">S/ 0.00</p>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="balanceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- REGISTRO Y MERCADO (Secciones divididas) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+      
+      <!-- HISTORIAL -->
+      <div class="panel">
+        <div class="panel-title"><i class="fas fa-database"></i> Log de Operaciones</div>
+        <div class="data-list" id="txLog">
+          <!-- Transacciones inyectadas por JS -->
+        </div>
+      </div>
+
+      <!-- MERCADO TECNOLÓGICO -->
+      <div class="panel">
+        <div class="panel-title"><i class="fas fa-exchange-alt"></i> Red de Trueques</div>
+        <div class="form-group">
+          <input type="text" id="trOferta" class="tech-input" placeholder="Transmitir oferta..." style="margin-bottom: 10px;">
+          <input type="text" id="trBusca" class="tech-input" placeholder="Requerimiento..." style="margin-bottom: 10px;">
+          <button class="btn-tech btn-tech-alt" onclick="publicarTrueque()">Publicar en Red</button>
+        </div>
+        <div class="data-list" id="marketLog" style="max-height: 180px;">
+          <!-- Trueques -->
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div id="sys-messages"></div>
+
+<!-- LÓGICA DEL SISTEMA -->
+<script>
+  let usuarioActivo = null;
+  let esLogin = false;
+  let graficoInstancia = null;
+
+  // FORMATEO DE TARJETA (Visual)
+  function formatCard(input) {
+    let v = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    let matches = v.match(/\d{4,16}/g);
+    let match = matches && matches[0] || '';
+    let parts = [];
+    for (let i = 0, len = match.length; i < len; i += 4) {
+      parts.push(match.substring(i, i + 4));
+    }
+    if (parts.length) { input.value = parts.join(' '); } 
+    else { input.value = v; }
+  }
+
+  // SISTEMA DE MENSAJES (TOAST)
+  function emitirAlerta(msg, colorHex = '#00F0FF') {
+    const box = document.getElementById('sys-messages');
+    const alerta = document.createElement('div');
+    alerta.className = 'sys-msg';
+    alerta.style.borderColor = colorHex;
+    alerta.innerHTML = `<i class="fas fa-info-circle"></i> ${msg}`;
+    box.appendChild(alerta);
+    setTimeout(() => alerta.remove(), 4000);
+  }
+
+  // AUTENTICACIÓN
+  function toggleModoAuth() {
+    esLogin = !esLogin;
+    document.getElementById('authTitle').innerText = esLogin ? 'Iniciar Conexión' : 'Terminal de Registro';
+    document.getElementById('btnAccionAuth').innerText = esLogin ? 'Acceder al Nexus' : 'Autorizar Registro';
+    document.getElementById('btnSwitchAuth').innerText = esLogin ? 'Crear Nueva Identidad' : 'Cambiar a Iniciar Sesión';
+    document.getElementById('extraRegFields').style.display = esLogin ? 'none' : 'block';
+  }
+
+  function procesarAuth() {
+    const user = document.getElementById('regUser').value.trim();
+    const pass = document.getElementById('regPass').value;
+    
+    if(!user || !pass) return emitirAlerta('Faltan credenciales requeridas', '#FF0055');
+
+    if(esLogin) {
+      const data = JSON.parse(localStorage.getItem('nexus_user_' + user));
+      if(data && data.pass === pass) {
+        usuarioActivo = data;
+        iniciarDashboard();
+        emitirAlerta('Conexión Establecida: ' + user);
+      } else {
+        emitirAlerta('Credenciales denegadas', '#FF0055');
+      }
+    } else {
+      let card = document.getElementById('regCard').value || '0000 0000 0000 0000';
+      let saldoInicial = parseFloat(document.getElementById('regSaldo').value) || 0;
+      
+      usuarioActivo = { 
+        user, pass, card, 
+        saldoBase: saldoInicial,
+        txs: [], trueques: [] 
+      };
+      
+      guardarDatosLocal();
+      iniciarDashboard();
+      emitirAlerta('Identidad registrada exitosamente');
+    }
+  }
+
+  function guardarDatosLocal() {
+    if(usuarioActivo) {
+      localStorage.setItem('nexus_user_' + usuarioActivo.user, JSON.stringify(usuarioActivo));
+    }
+  }
+
+  function cerrarSesion() {
+    usuarioActivo = null;
+    document.getElementById('authPortal').style.display = 'flex';
+    document.getElementById('mainDashboard').style.display = 'none';
+    document.getElementById('userArea').style.display = 'none';
+    if(graficoInstancia) graficoInstancia.destroy();
+    emitirAlerta('Desconexión completada', '#FF0055');
+  }
+
+  // INICIO DE DASHBOARD Y CÁLCULOS
+  function iniciarDashboard() {
+    document.getElementById('authPortal').style.display = 'none';
+    document.getElementById('mainDashboard').style.display = 'grid';
+    document.getElementById('userArea').style.display = 'flex';
+    document.getElementById('userNameDisplay').innerHTML = `<i class="fas fa-user-astronaut"></i> ${usuarioActivo.user}`;
+    
+    document.getElementById('uiCardName').innerText = usuarioActivo.user;
+    document.getElementById('uiCardNumber').innerText = usuarioActivo.card;
+
+    renderizarDatos();
+  }
+
+  function registrarTx(tipo) {
+    const desc = document.getElementById('txDesc').value.trim();
+    const monto = parseFloat(document.getElementById('txAmount').value);
+    
+    if(!desc || !monto || monto <= 0) return emitirAlerta('Parámetros de transacción inválidos', '#FF0055');
+
+    usuarioActivo.txs.push({ id: Date.now(), desc, monto, tipo });
+    guardarDatosLocal();
+    
+    document.getElementById('txDesc').value = '';
+    document.getElementById('txAmount').value = '';
+    
+    emitirAlerta(tipo === 'income' ? 'Fondos recibidos confirmados' : 'Transferencia enviada', tipo === 'income' ? '#00FF66' : '#FF0055');
+    renderizarDatos();
+  }
+
+  function borrarTx(id) {
+    usuarioActivo.txs = usuarioActivo.txs.filter(t => t.id !== id);
+    guardarDatosLocal();
+    renderizarDatos();
+  }
+
+  // MOTOR DE RENDERIZADO Y GRÁFICO TRAYECTORIA
+  function renderizarDatos() {
+    let saldoActual = usuarioActivo.saldoBase;
+    let inTotal = 0;
+    let outTotal = 0;
+    
+    // Arrays para el gráfico de trayectoria
+    let labelsGrafico = ['Inicio'];
+    let dataTrayectoria = [saldoActual];
+    
+    const txLogEl = document.getElementById('txLog');
+    txLogEl.innerHTML = '';
+
+    // Ordenamos por tiempo para el cálculo correcto del gráfico
+    const txsOrdenadas = [...usuarioActivo.txs].sort((a,b) => a.id - b.id);
+
+    txsOrdenadas.forEach((t, index) => {
+      if(t.tipo === 'income') {
+        saldoActual += t.monto;
+        inTotal += t.monto;
+      } else {
+        saldoActual -= t.monto;
+        outTotal += t.monto;
+      }
+      labelsGrafico.push(`Op ${index + 1}`);
+      dataTrayectoria.push(saldoActual);
+    });
+
+    // Renderizar Log (inverso para ver lo más nuevo arriba)
+    [...usuarioActivo.txs].reverse().forEach(t => {
+      txLogEl.innerHTML += `
+        <div class="tx-item ${t.tipo}">
+          <div class="tx-info">
+            <h4>${t.desc}</h4>
+            <p>${t.tipo === 'income' ? 'INGRESO' : 'GASTO'}</p>
+          </div>
+          <div style="text-align: right;">
+            <div class="tx-amount ${t.tipo}">S/ ${t.monto.toFixed(2)}</div>
+            <button onclick="borrarTx(${t.id})" style="background:none; border:none; color:#7DD3FC; cursor:pointer; font-size:0.8rem;">[Eliminar]</button>
+          </div>
+        </div>
+      `;
+    });
+
+    // Actualizar UI Textos
+    document.getElementById('uiCardBalance').innerText = `S/ ${saldoActual.toFixed(2)}`;
+    document.getElementById('statIn').innerText = `S/ ${inTotal.toFixed(2)}`;
+    document.getElementById('statOut').innerText = `S/ ${outTotal.toFixed(2)}`;
+
+    // DIBUJAR GRÁFICO HIGH-TECH
+    actualizarGraficoTrayectoria(labelsGrafico, dataTrayectoria);
+    renderizarMercado();
+  }
+
+  // GRÁFICO CHART.JS DINÁMICO
+  function actualizarGraficoTrayectoria(labels, data) {
+    const ctx = document.getElementById('balanceChart').getContext('2d');
+    
+    if(graficoInstancia) { graficoInstancia.destroy(); }
+
+    // Crear gradiente para el gráfico
+    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(0, 240, 255, 0.5)'); // Cyan
+    gradient.addColorStop(1, 'rgba(0, 240, 255, 0.0)');
+
+    graficoInstancia = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Saldo Disponible (S/)',
+          data: data,
+          borderColor: '#00F0FF',
+          backgroundColor: gradient,
+          borderWidth: 3,
+          pointBackgroundColor: '#B026FF',
+          pointBorderColor: '#fff',
+          pointRadius: 5,
+          pointHoverRadius: 8,
+          fill: true,
+          tension: 0.3 // Curvas suaves
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(10, 15, 30, 0.9)',
+            titleColor: '#00F0FF', bodyColor: '#fff',
+            borderColor: '#B026FF', borderWidth: 1,
+            padding: 10, displayColors: false
+          }
+        },
+        scales: {
+          y: { 
+            grid: { color: 'rgba(255,255,255,0.05)' },
+            ticks: { color: '#7DD3FC', font: {family: 'Consolas'} }
+          },
+          x: { 
+            grid: { display: false },
+            ticks: { color: '#7DD3FC', font: {family: 'Consolas'} }
+          }
+        }
+      }
+    });
+  }
+
+  // MÓDULO MERCADO DE TRUEQUES
+  function publicarTrueque() {
+    const oferta = document.getElementById('trOferta').value.trim();
+    const busca = document.getElementById('trBusca').value.trim();
+    
+    if(!oferta || !busca) return emitirAlerta('Datos de red incompletos', '#FF0055');
+
+    usuarioActivo.trueques.push({ id: Date.now(), oferta, busca });
+    guardarDatosLocal();
+    document.getElementById('trOferta').value = '';
+    document.getElementById('trBusca').value = '';
+    emitirAlerta('Oferta inyectada a la red', '#B026FF');
+    renderizarMercado();
+  }
+
+  function borrarTrueque(id) {
+    usuarioActivo.trueques = usuarioActivo.trueques.filter(t => t.id !== id);
+    guardarDatosLocal();
+    renderizarMercado();
+  }
+
+  function renderizarMercado() {
+    const box = document.getElementById('marketLog');
+    box.innerHTML = '';
+    [...usuarioActivo.trueques].reverse().forEach(t => {
+      box.innerHTML += `
+        <div class="tx-item" style="border-left-color: var(--neon-purple);">
+          <div class="tx-info">
+            <h4 style="color:var(--neon-purple);">OFRECE: ${t.oferta}</h4>
+            <p>REQUIERE: ${t.busca}</p>
+          </div>
+          <button onclick="borrarTrueque(${t.id})" style="background:none; border:none; color:var(--neon-red); cursor:pointer;"><i class="fas fa-trash"></i></button>
+        </div>
+      `;
+    });
+  }
+
+  // Auto-verificar si hay sesión abierta previamente
+  // (Opcional, para este demo arranca siempre en login)
+</script>
+</body>
+</html>

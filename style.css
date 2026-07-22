@@ -1,0 +1,434 @@
+/* ============================================================
+   BOTONES DE ACCIÓN - VERSIÓN PREMIUM
+   ============================================================ */
+
+.btn-action-success {
+  background: linear-gradient(135deg, #00D2A0, #00B894, #00A381);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px 28px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 210, 160, 0.3);
+}
+
+/* Efecto shimmer en el botón */
+.btn-action-success::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 70%
+  );
+  animation: shimmerBtn 3s ease-in-out infinite;
+  transform: rotate(25deg);
+}
+
+@keyframes shimmerBtn {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
+
+.btn-action-success:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(0, 210, 160, 0.5);
+  background-position: 100% 100%;
+}
+
+.btn-action-success:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 10px rgba(0, 210, 160, 0.3);
+}
+
+/* Efecto de pulso al hacer hover */
+.btn-action-success::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #00D2A0, #00B894, #00D2A0);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  filter: blur(8px);
+}
+
+.btn-action-success:hover::after {
+  opacity: 1;
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ============================================================
+   LISTAS - SCROLLBAR PREMIUM CON EFECTOS
+   ============================================================ */
+
+.items-list {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 20px;
+  padding-right: 8px;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* Personalización completa del scrollbar */
+.items-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.items-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.items-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6C63FF, #A78BFA, #6C63FF);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+.items-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8B83FF, #B89BFA, #8B83FF);
+  box-shadow: 0 0 30px rgba(108, 99, 255, 0.6);
+  transform: scale(1.1);
+}
+
+/* Efecto de borde brillante al hacer scroll */
+.items-list::before {
+  content: '';
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #6C63FF, #A78BFA, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 10;
+}
+
+.items-list:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   ITEMS DE LISTA - CON EFECTOS AVANZADOS
+   ============================================================ */
+
+.item-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 4px solid var(--primary);
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  animation: slideIn 0.4s ease-out;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+/* Efecto de brillo al pasar el mouse */
+.item-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.item-card:hover::before {
+  left: 100%;
+}
+
+.item-card:hover {
+  transform: translateX(8px) scale(1.01);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+  border-left-width: 6px;
+}
+
+/* Colores específicos para ingresos */
+.item-card.income {
+  border-left-color: var(--success);
+  background: linear-gradient(135deg, rgba(0, 210, 160, 0.05), rgba(0, 210, 160, 0.02));
+}
+
+.item-card.income:hover {
+  background: linear-gradient(135deg, rgba(0, 210, 160, 0.12), rgba(0, 210, 160, 0.05));
+  box-shadow: 0 4px 25px rgba(0, 210, 160, 0.2);
+}
+
+/* Colores específicos para gastos */
+.item-card.expense {
+  border-left-color: var(--danger);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(255, 107, 107, 0.02));
+}
+
+.item-card.expense:hover {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.12), rgba(255, 107, 107, 0.05));
+  box-shadow: 0 4px 25px rgba(255, 107, 107, 0.2);
+}
+
+/* Efecto de conteo animado al cargar */
+.item-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gradient-main);
+  animation: loadBar 0.8s ease-out forwards;
+}
+
+.item-card.income::after {
+  background: linear-gradient(90deg, #00D2A0, #00B894);
+}
+
+.item-card.expense::after {
+  background: linear-gradient(90deg, #FF6B6B, #EE5A24);
+}
+
+@keyframes loadBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ============================================================
+   SCROLLBAR GLOBAL MEJORADA
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6C63FF, #A78BFA);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8B83FF, #B89BFA);
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+/* ============================================================
+   BOTONES DE ELIMINAR MEJORADOS
+   ============================================================ */
+
+.btn-delete {
+  background: transparent;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  padding: 6px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-delete::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--danger);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.btn-delete:hover {
+  color: white;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+  border-color: transparent;
+}
+
+.btn-delete:hover::before {
+  transform: translateX(0);
+}
+
+.btn-delete:active {
+  transform: scale(0.92);
+}
+
+/* ============================================================
+   ANIMACIONES ADICIONALES
+   ============================================================ */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Efecto de entrada escalonada para items */
+.item-card:nth-child(1) { animation-delay: 0.05s; }
+.item-card:nth-child(2) { animation-delay: 0.1s; }
+.item-card:nth-child(3) { animation-delay: 0.15s; }
+.item-card:nth-child(4) { animation-delay: 0.2s; }
+.item-card:nth-child(5) { animation-delay: 0.25s; }
+.item-card:nth-child(6) { animation-delay: 0.3s; }
+.item-card:nth-child(7) { animation-delay: 0.35s; }
+.item-card:nth-child(8) { animation-delay: 0.4s; }
+.item-card:nth-child(9) { animation-delay: 0.45s; }
+.item-card:nth-child(10) { animation-delay: 0.5s; }
+
+/* Badge de cantidad en la lista */
+.items-list .count-badge {
+  position: sticky;
+  top: 0;
+  background: rgba(108, 99, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 15px;
+  display: inline-block;
+  z-index: 5;
+}
+
+/* ============================================================
+   RESPONSIVE MEJORADO
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .btn-action-success {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .items-list {
+    max-height: 300px;
+    padding-right: 5px;
+  }
+
+  .items-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .item-card {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+
+  .item-card h4 {
+    font-size: 1rem;
+  }
+
+  .item-card p {
+    font-size: 0.85rem;
+  }
+
+  .btn-delete {
+    padding: 5px 14px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================================
+   EFECTOS DE LUZ PARA MODO OSCURO
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .items-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .items-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4A43B8, #7A6BDA);
+  }
+}
+
+/* ============================================================
+   ESTADO DE CARGA PARA LISTAS
+   ============================================================ */
+
+.items-list.loading {
+  position: relative;
+  min-height: 100px;
+}
+
+.items-list.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--glass-border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ============================================================
+   EFECTO DE GLOW EN BOTÓN DE ACCIÓN ÉXITO
+   ============================================================ */
+
+.btn-action-success.glow-effect {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(0, 210, 160, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 35px rgba(0, 210, 160, 0.6), 0 0 60px rgba(0, 210, 160, 0.2);
+  }
+}
